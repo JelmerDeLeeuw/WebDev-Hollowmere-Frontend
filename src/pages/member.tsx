@@ -1,13 +1,14 @@
 import Frame from '../components/Frame';
 import Table from '../components/Table';
-import useUsers from '../hooks/useUsers';
-import { useEffect } from 'react'; 
+import { useEffect, useState, useMemo } from 'react'; 
 import '../styles/Member.less';
+import useAuth from '../hooks/useAuth';
+import useBorrowed from '../hooks/useBorrowed';
 
 
-function Member ()
-{
-    const { fetchUser, userItem} = useUsers();
+function Member() {
+    const { fetchBorrowedItem, borrowedItems} = useBorrowed();
+    const { getUserId, getTrainingLevel, getMembername, memberName, trainingLevel, memberId} = useAuth();
 
     const dataDrafts = [
         {
@@ -63,36 +64,6 @@ function Member ()
         },
     ];
 
-    const dataBorrow = [
-        {
-            id: 'borrow',
-            values: [
-                { label: '12-11-2026' },
-                { label: 'test' },
-                { label: 'testing' },
-                { label: 'Recruit' },
-            ],
-        },
-        {
-            id: 'borrow',
-            values: [
-                { label: '12-11-2026' },
-                { label: 'test2' },
-                { label: 'testing2' },
-                { label: 'Squire' },
-            ],
-        },
-        {
-            id: 'borrow',
-            values: [
-                { label: '12-11-2026' },
-                { label: 'test3' },
-                { label: 'testing3' },
-                { label: 'Veteran' },
-            ],
-        },
-    ];
-
     const dataQuests = [
         {
             id: 'quests',
@@ -123,11 +94,29 @@ function Member ()
         },
     ];
 
-    useEffect(() => 
-        {
-            fetchUser();
-        }, []);   
+    useEffect(() => {
+        getUserId();
+        getMembername();
+        getTrainingLevel();
+    }, []);   
 
+    useEffect(() => {
+        if(memberId) {
+            fetchBorrowedItem(memberId);
+        } 
+    }, [memberId]); 
+
+    const borrowRows = useMemo(() => {
+        return borrowedItems.map((item) => ({
+            id: item.id,
+            values: [
+                { label: item.armory.name },
+                { label: item.armory.trainingLevelId },
+                { label: item.start },
+                { label: item.end }
+            ]
+        }));
+    }, [borrowedItems]);
 
     return (
         <div className="member-page">
@@ -135,8 +124,8 @@ function Member ()
                 <div className="user-info-container">
                     <Frame title = "User info">
                         <div className="user-info-items-container">
-                            <p>Name: {userItem?.member.name}</p>
-                            <p>Training level: {userItem?.member.trainingLevelId}</p>
+                            <p>Name: {memberName}</p>
+                            <p>Training level: {trainingLevel}</p>
                         </div>
                     </Frame>
                 </div>
@@ -159,8 +148,8 @@ function Member ()
                         <Frame title = "Borrowed items">
                             <div className= "borrowed-items-table-container">
                                 <Table 
-                                    headers={["Borrow date", "Name", "Description", "Training level",""]} 
-                                    rows={dataBorrow}
+                                    headers={["Name", "Training level", "Start", "End", ""]} 
+                                    rows={borrowRows}
                                     showButton= {true}
                                     buttonLabel= "Return"/>
                             </div>

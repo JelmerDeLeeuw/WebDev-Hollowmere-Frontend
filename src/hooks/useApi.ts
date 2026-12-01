@@ -1,18 +1,18 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import useAuth from './useAuth.ts';
 
-let abortController: AbortController | null = null;
+
 
 export function useApi() {
     const { jwt } = useAuth();
     const [data, setData] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
-
+    const abortController = useRef<AbortController | null>(null);
 
     async function fetchData(fetchUrl: string) {
-        abortController?.abort();
-        abortController = new AbortController();
+        abortController.current?.abort();
+        abortController.current = new AbortController();
         setData(null);
         setLoading(true);
         setError(null)
@@ -25,6 +25,7 @@ export function useApi() {
                 }
             });
             const json = await response.json();
+            console.log(json);
             setData(json);
         } catch(e: any) {
             setError(e);

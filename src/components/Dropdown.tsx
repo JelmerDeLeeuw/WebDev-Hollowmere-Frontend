@@ -2,7 +2,7 @@ import '../styles/Dropdown.less';
 import Button from './Button';
 import { useState } from 'react';
 
-function Dropdown({options, onSelect, label="Jelmer de Leeuw", className = ""}){
+function Dropdown({options, onSelect, label = "", className = ""}){
     const [open, setOpen] = useState(false);
 
     const handleClick = (option) => {
