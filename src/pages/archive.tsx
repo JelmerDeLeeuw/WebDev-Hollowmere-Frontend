@@ -17,7 +17,7 @@ function Archive() {
         <div className="archive-page">
             <div className="main">
                 <div className="archive-container">
-                    <Frame title="Archive">
+                    <Frame title="Reports">
                         <div className="archive-items-container">
                             {archiveItems.map((item) => (
                                 <ItemCardArchive key={item.id} item={item} /> 
