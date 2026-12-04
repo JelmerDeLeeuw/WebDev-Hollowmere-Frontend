@@ -4,11 +4,13 @@ import { useEffect, useState, useMemo } from 'react';
 import '../styles/Member.less';
 import useAuth from '../hooks/useAuth';
 import useBorrowed from '../hooks/useBorrowed';
+import type { BorrowedItem } from '../types/BorrowedItem';
 
 
 function Member() {
-    const { fetchBorrowedItem, borrowedItems} = useBorrowed();
+    const { fetchBorrowedItem, borrowedItems, returnBorrowedItem} = useBorrowed();
     const { getUserId, getTrainingLevel, getMembername, memberName, trainingLevel, memberId} = useAuth();
+    const [borrowSubmitted, setBorrowSubmitted] = useState(false);
 
     const dataDrafts = [
         {
@@ -104,14 +106,26 @@ function Member() {
         if(memberId) {
             fetchBorrowedItem(memberId);
         } 
-    }, [memberId]); 
+    }, [memberId, borrowSubmitted]); 
+
+    async function handleReturnBorrowed(borrowedId: number) {
+        try {
+            const response = await returnBorrowedItem(borrowedId);
+
+            if(response) {
+                setBorrowSubmitted(true); 
+            }
+        } catch(e) {
+            console.log(e);
+        }
+    }
 
     const borrowRows = useMemo(() => {
         return borrowedItems.map((item) => ({
             id: item.id,
             values: [
                 { label: item.armory.name },
-                { label: item.armory.trainingLevelId },
+                { label: item.armory.trainingLevel.name},
                 { label: item.start },
                 { label: item.end }
             ]
@@ -151,7 +165,8 @@ function Member() {
                                     headers={["Name", "Training level", "Start", "End", ""]} 
                                     rows={borrowRows}
                                     showButton= {true}
-                                    buttonLabel= "Return"/>
+                                    buttonLabel= "Return"
+                                    action={handleReturnBorrowed}/>
                             </div>
                         </Frame>
                     </div>

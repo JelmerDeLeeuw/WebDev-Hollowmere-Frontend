@@ -1,10 +1,8 @@
 import { useMemo } from "react";
 import { useApi } from "./useApi";
-import useAuth from "./useAuth";
-
 
 export default function useBorrowed() {
-    const { loading, error, data, fetchData } = useApi();
+    const { loading, error, data, fetchData, sendData } = useApi();
 
     const borrowedItems = useMemo(() => data ?? [], [data]);
 
@@ -12,5 +10,9 @@ export default function useBorrowed() {
         fetchData(`/api/users/${memberId}/borrowedItems`)
     }
 
-    return { loading, error, fetchBorrowedItem, borrowedItems}
+    async function returnBorrowedItem(armoryId: number) {
+        return sendData(`/api/users/returnBorrowedItem/${armoryId}`)
+    } 
+
+    return { loading, error, fetchBorrowedItem, returnBorrowedItem, borrowedItems}
 }

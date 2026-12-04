@@ -34,7 +34,7 @@ export function useApi() {
         }
     }
 
-    async function sendData(postUrl: string, data: object) {
+    async function sendData(postUrl: string, data: object = {} ) {
         setLoading(true);
         setError(null);
 

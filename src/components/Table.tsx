@@ -39,7 +39,7 @@ function Table(props: Props) {
                 <Button
                   className="row-button"
                   title={props.buttonLabel ?? ""}
-                  onSelect={() => props.action?.(row)}
+                  onSelect={() => props.action?.(row.id)}
                 />
               </td>
             )}
