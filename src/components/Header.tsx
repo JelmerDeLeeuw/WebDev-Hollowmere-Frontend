@@ -57,7 +57,11 @@ function Header() {
                         onSelect={() => goTo('archive')}
                     />
                     <Button className="lower-header-button" title="Yard"/>
-                    <Button className="lower-header-button" title="Quests"/>
+                    <Button 
+                        className="lower-header-button" 
+                        title="Quests"
+                        onSelect={() => goTo('quest')}
+                    />
                     <Button className="lower-header-button" title="Bestiary"/>
                 </div>
             </div>
