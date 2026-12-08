@@ -1,0 +1,27 @@
+.yard-page {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+
+    .main {
+        display: flex;
+        flex: 1;
+        align-items: center;
+        justify-content: center;
+
+        .yard-container {
+            width: 1500px;
+            height: 630px;
+
+            .yard-items-container {
+                display: grid;
+                grid-template-columns: repeat(6, minmax(0, 1fr));
+                gap: 20px;
+                justify-items: center;
+                width: 100%;
+                height: 100%;
+                margin: 20px;
+            }
+        }   
+    }    
+}
