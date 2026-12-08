@@ -25,7 +25,6 @@ export function useApi() {
                 }
             });
             const json = await response.json();
-            console.log(json);
             setData(json);
         } catch(e: any) {
             setError(e);
