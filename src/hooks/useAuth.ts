@@ -26,12 +26,16 @@ export default function useAuth() {
 
     const getMembername = () => {
         const decoded = decodeJwt();
-        setMemberName(decoded.member_name);
+        if(decoded != null) {
+            setMemberName(decoded.member_name);
+        } 
     }   
 
     const getTrainingLevel = () => {
         const decoded = decodeJwt();
-        setTrainingLevel(decoded.member_training_level);
+        if(decoded != null) {
+            setTrainingLevel(decoded.member_training_level);
+        }
     }   
     
     return {
