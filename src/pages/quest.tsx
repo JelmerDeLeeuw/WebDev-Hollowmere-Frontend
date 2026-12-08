@@ -2,6 +2,8 @@ import { useEffect } from 'react';
 import Frame from '../components/Frame';
 import useQuest from '../hooks/useQuest';
 import ItemCardQuest from '../components/ItemCards/itemCardQuest';
+import '../styles/Quest.less';
+
 
 function Quest() {
     const { fetchQuest, questItems } = useQuest();
@@ -12,11 +14,11 @@ function Quest() {
 
     console.log(questItems);
     return(
-        <div className="archive-page">
+        <div className="quest-page">
             <div className="main">
-                <div className="archive-container">
+                <div className="quest-container">
                     <Frame title="Quests">
-                        <div className="archive-items-container">
+                        <div className="quest-items-container">
                             {questItems.map((item) => (
                                 <ItemCardQuest key={item.id} item={item} /> 
                             ))}

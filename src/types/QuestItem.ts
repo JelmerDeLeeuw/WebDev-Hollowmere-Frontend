@@ -1,3 +1,5 @@
+import type { TrainingLevel } from "./TrainingLevel";
+
 export type QuestItem = {
     id: number;
     memberId: number;
@@ -9,4 +11,6 @@ export type QuestItem = {
     durationDays: number;
     date: string;
     size: number;
+    trainingLevelId: number;
+    trainingLevel: TrainingLevel;
 }

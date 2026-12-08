@@ -32,6 +32,10 @@ function ItemCardQuest(props: Props) {
                 <p className="field-name">Places left</p>
                 <p className="field-value">{props.item.size}</p>
             </div>
+            <div className="field-container">
+                <p className="field-name">Training level</p>
+                <p className="field-value">{props.item.trainingLevel.name}</p>
+            </div>
         </div>
     );
 }
