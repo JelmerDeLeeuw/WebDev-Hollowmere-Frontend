@@ -4,7 +4,6 @@ import { useEffect, useState, useMemo } from 'react';
 import '../styles/Member.less';
 import useAuth from '../hooks/useAuth';
 import useBorrowed from '../hooks/useBorrowed';
-import type { BorrowedItem } from '../types/BorrowedItem';
 
 
 function Member() {
