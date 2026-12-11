@@ -1,10 +1,11 @@
 import '../../styles/ItemCardYard.less';
-import type YardItem from '../../types/YardItem';
+import type { YardItem } from '../../types/YardItem';
 import Button from '../../components/Button';
 
 type Props = {
     item: YardItem;
     onSignIn: (item: YardItem) =>  void;
+    trainingLevel?: string;
 }
 
 function ItemCardYard(props: Props) {
@@ -32,7 +33,7 @@ function ItemCardYard(props: Props) {
             </div>
              <div className="field-container">
                 <p className="field-name">New training level:</p>
-                <p className="field-value">{props.item.newTrainingLevel.name}</p>
+                <p className="field-value">{props.trainingLevel} {'>'} {props.item.newTrainingLevel.name}</p>
             </div>
 
             <Button title="Sign in" className="sign-in-button" onSelect={() => props.onSignIn(props.item)} />
