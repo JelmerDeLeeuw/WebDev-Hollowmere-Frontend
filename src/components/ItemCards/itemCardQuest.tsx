@@ -1,8 +1,10 @@
 import '../../styles/ItemCardQuest.less';
+import Button from '../../components/Button';
 import type { QuestItem } from '../../types/QuestItem';
 
 type Props = {
     item: QuestItem;
+    onSignIn: (item: QuestItem) => void;
 }
 
 function ItemCardQuest(props: Props) {
@@ -36,6 +38,8 @@ function ItemCardQuest(props: Props) {
                 <p className="field-name">Training level</p>
                 <p className="field-value">{props.item.trainingLevel.name}</p>
             </div>
+
+            <Button title="Sign in" className="sign-in-button" onSelect={() => props.onSignIn(props.item)}/> 
         </div>
     );
 }
