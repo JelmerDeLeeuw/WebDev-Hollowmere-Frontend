@@ -9,7 +9,7 @@ export default function useYard() {
     }
 
     async function signIn(item: YardItem) {
-        return sendData("/api/drill/signIn", { drillItemId: item.id });
+        return sendData(`/api/drill/signIn/${item.id}`);
     }
 
     return { drills: data ?? [], loading, error, fetchYard, signIn }
