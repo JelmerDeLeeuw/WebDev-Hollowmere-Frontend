@@ -8,7 +8,8 @@ export default function useNavigation() {
         { name: 'login', path: '/pages/login' },
         { name: 'armory', path: '/pages/armory'},
         { name: 'archive', path: '/pages/archive'},
-        { name: 'member', path: '/pages/member'}
+        { name: 'member', path: '/pages/member'},
+        { name: 'quest', path: '/pages/quest'}
     ];
 
     const goTo = (name: string) => {
