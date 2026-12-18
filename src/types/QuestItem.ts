@@ -4,6 +4,7 @@ export type QuestItem = {
     id: number;
     memberId: number;
     member: any;
+    title: string;
     villageName: string;
     areaDescription: string;
     creatureId: number;

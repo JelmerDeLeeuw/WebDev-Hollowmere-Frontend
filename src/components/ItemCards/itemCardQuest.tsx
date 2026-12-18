@@ -11,6 +11,10 @@ function ItemCardQuest(props: Props) {
     return (
         <div className="item-card-quest">
             <div className="field-container">
+                <p className="field-name">Title</p>
+                <p className="field-value">{props.item.title}</p>
+            </div>
+            <div className="field-container">
                 <p className="field-name">Village</p>
                 <p className="field-value">{props.item.villageName}</p>
             </div>
