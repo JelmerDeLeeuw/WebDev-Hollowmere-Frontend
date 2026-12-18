@@ -26,7 +26,6 @@ function Quest() {
         }
     }
 
-    console.log(questItems);
     return(
         <div className="quest-page">
             <div className="main">
