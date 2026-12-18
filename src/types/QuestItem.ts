@@ -13,4 +13,5 @@ export type QuestItem = {
     size: number;
     trainingLevelId: number;
     trainingLevel: TrainingLevel;
+    placesLeft: number;
 }

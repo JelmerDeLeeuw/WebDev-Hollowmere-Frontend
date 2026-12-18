@@ -32,7 +32,7 @@ function ItemCardQuest(props: Props) {
             </div>
             <div className="field-container">
                 <p className="field-name">Places left</p>
-                <p className="field-value">{props.item.size}</p>
+                <p className="field-value">{props.item.placesLeft}</p>
             </div>
             <div className="field-container">
                 <p className="field-name">Training level</p>
