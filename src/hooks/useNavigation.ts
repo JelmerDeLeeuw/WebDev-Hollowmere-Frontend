@@ -10,6 +10,7 @@ export default function useNavigation() {
         { name: 'archive', path: '/pages/archive'},
         { name: 'member', path: '/pages/member'},
         { name: 'yard', path: '/pages/yard'},
+        { name: 'quest', path: '/pages/quest'}
     ];
 
     const goTo = (name: string) => {
